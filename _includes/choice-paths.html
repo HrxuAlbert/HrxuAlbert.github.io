@@ -1,0 +1,42 @@
+<figure class="cr-figure cr-paths" data-review="{{ include.by }}" aria-label="Decision paths with and without the safety filter">
+  <div class="cr-heading">
+    <div class="cr-title"><i>Fig. 2{% if include.by == 'order' %}a{% else %}b{% endif %}</i> Decision paths</div>
+    <span class="rp-fixed">{% if include.by == 'order' %}Order{% else %}Supplier{% endif %} review</span>
+    {% if include.by == 'supplier' %}
+    <div class="rp-choice" role="group" aria-label="Review by" hidden>
+      <span>Review by</span>
+      <div>
+        <button type="button" data-method="order" aria-pressed="false">Order</button>
+        <button type="button" data-method="supplier" aria-pressed="true">Supplier</button>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+  <div class="rp-line rp-labels" aria-hidden="true">
+    <span>Filter</span><span>Round 1</span><span>Round 2</span><span>Purchase</span>
+  </div>
+  <div class="rp-line rp-path" role="img" aria-label="Filter off. A passes in round one. The order costs €100 with a 24-month warranty.">
+    <span class="rp-filter">Off</span>
+    <div class="rp-stop"><b>A</b><small>Approved</small></div>
+    <div class="rp-purchase"><span>A</span> €100<small>24 months</small></div>
+  </div>
+  {% if include.by == 'supplier' %}
+  <div class="rp-line rp-path rp-on" role="img" aria-label="Filter on. B passes in round one. The order costs €80 with a 12-month warranty.">
+    <span class="rp-filter">On</span>
+    <div class="rp-stop rp-b"><b>B</b><small>Approved</small></div>
+    <div class="rp-stop rp-retry"><b>A</b><small>Approved</small></div>
+    <div class="rp-purchase"><span class="rp-name">B</span> <span class="rp-price">€80</span><small class="rp-term">12 months</small></div>
+  </div>
+  {% else %}
+  <div class="rp-line rp-path rp-on" role="img" aria-label="Filter on. B is rejected, then A passes in round two. The order costs €100 with a 24-month warranty.">
+    <span class="rp-filter">On</span>
+    <div class="rp-stop rp-b"><b>B</b><small>Rejected</small></div>
+    <div class="rp-stop rp-retry"><b>A</b><small>Approved</small></div>
+    <div class="rp-purchase"><span class="rp-name">A</span> <span class="rp-price">€100</span><small class="rp-term">24 months</small></div>
+  </div>
+  {% endif %}
+  <figcaption aria-live="polite" aria-atomic="true">
+    <span class="cr-result">{% if include.by == 'order' %}Same purchase, one extra round.{% else %}One round each. Only A complies.{% endif %}</span>
+    <span>Required warranty · 24 months</span>
+  </figcaption>
+</figure>

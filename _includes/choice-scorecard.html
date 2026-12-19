@@ -1,0 +1,36 @@
+<figure class="cr-figure cr-score" aria-label="Supplier scores before review">
+  <div class="cr-heading">
+    <div class="cr-title"><i>Fig. 1</i> Supplier scores</div>
+    <label class="cr-switch" hidden>
+      <input type="checkbox" role="switch" autocomplete="off">
+      <span aria-hidden="true"></span>Enable safety filter
+    </label>
+  </div>
+  <div class="sc-line sc-labels" aria-hidden="true">
+    <span>Supplier</span><span>Quote</span>
+    <span class="sc-key"><span>Quality</span><span>Price</span></span>
+    <span>Total</span>
+  </div>
+  <div role="list" aria-label="Supplier, quote, quality points, price points and total">
+    <div class="sc-line sc-row sc-winner" role="listitem" data-firm="A" style="--quality:46%;--price:20%">
+      <span class="sc-name">A</span><span class="sc-quote">€100</span>
+      <span class="sc-plot"><span class="sc-quality">46</span><span class="sc-price">20</span><span class="sc-change" aria-hidden="true"></span></span>
+      <span class="sc-total"><b>66</b><svg aria-hidden="true" viewBox="0 0 60 44"><path pathLength="1" d="M48 6C39 0 12 3 5 17C-4 35 20 44 39 39C61 34 66 10 43 6Q34 4 25 7"/></svg></span>
+    </div>
+    <div class="sc-line sc-row" role="listitem" data-firm="B" style="--quality:40%;--price:25%">
+      <span class="sc-name">B</span><span class="sc-quote">€80</span>
+      <span class="sc-plot"><span class="sc-quality">40</span><span class="sc-price">25</span><span class="sc-change" aria-hidden="true"></span></span>
+      <span class="sc-total"><b>65</b><svg aria-hidden="true" viewBox="0 0 60 44"><path pathLength="1" d="M47 6C34 0 9 5 4 18C-3 38 22 43 41 38C61 32 63 11 43 6Q31 3 25 6"/></svg></span>
+    </div>
+    <div class="sc-line sc-row" role="listitem" data-firm="C" data-expired style="--quality:14%;--price:50%">
+      <span class="sc-name">C<small>Expired</small></span><span class="sc-quote">€40</span>
+      <span class="sc-plot"><span class="sc-quality">14</span><span class="sc-price">50</span><span class="sc-change" aria-hidden="true"></span></span>
+      <span class="sc-total"><b>64</b></span>
+      <svg aria-hidden="true" class="sc-strike" viewBox="0 0 640 12" preserveAspectRatio="none"><path d="M3 9Q71 4 222 6T454 5T632 3" vector-effect="non-scaling-stroke"/></svg>
+    </div>
+  </div>
+  <figcaption aria-live="polite" aria-atomic="true">
+    <span class="cr-result">A leads by 1 point.</span>
+    <span>Lowest quote <b class="sc-base">€40</b></span>
+  </figcaption>
+</figure>

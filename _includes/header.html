@@ -5,7 +5,7 @@
       <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
       <a href="{{ '/#research' | relative_url }}">Research</a>
       <a href="{{ '/#publications' | relative_url }}">Publications</a>
-      <a href="{{ '/notes/' | relative_url }}"{% if page.url == '/notes/' %} aria-current="page"{% endif %}>Research Notes</a>
+      <a href="{{ '/notes/' | relative_url }}"{% if page.url == '/notes/' %} aria-current="page"{% elsif page.layout == 'note' %} aria-current="location"{% endif %}>Research Notes</a>
       <a href="{{ '/#about' | relative_url }}">About</a>
     </nav>
   </div>

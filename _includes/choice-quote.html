@@ -1,0 +1,31 @@
+<figure class="cr-figure cr-quote" aria-label="How C’s price changes the ranking" hidden>
+  <div class="cr-heading">
+    <div class="cr-title"><i>Fig. 3</i> C’s revised quote</div>
+    <label for="cr-bid">C’s quote <output for="cr-bid">€60</output></label>
+  </div>
+  <div class="cq-legend">
+    <span>Points</span>
+    <span data-firm="A">A <b>76</b></span>
+    <span data-firm="B">B <b>77.5</b></span>
+    <span data-firm="C">C <b>64</b></span>
+  </div>
+  <div class="cq-area">
+    <div class="cq-graph" aria-hidden="true">
+      <div class="cq-grid"></div>
+      <svg class="cq-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path data-firm="A" vector-effect="non-scaling-stroke"/>
+        <path data-firm="B" vector-effect="non-scaling-stroke"/>
+        <path data-firm="C" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div class="cq-guide"></div>
+      <i data-firm="A"></i><i data-firm="B"></i><i data-firm="C"></i>
+      <div class="cq-ends"></div>
+    </div>
+    <input id="cr-bid" aria-label="Supplier C’s quote in euros" type="range" min="40" max="60" step="1" value="60" autocomplete="off">
+    <div class="cq-ticks" aria-hidden="true"><span>€40</span><span>€45</span><span>€50</span><span>€55</span><span>€60</span></div>
+  </div>
+  <figcaption aria-live="polite" aria-atomic="true">
+    <span class="cr-result">B leads by 1.5 points.</span>
+    <span>Safety filter off</span>
+  </figcaption>
+</figure>

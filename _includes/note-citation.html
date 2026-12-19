@@ -1,0 +1,30 @@
+{%- assign note_year = page.date | date: '%Y' -%}
+{%- assign note_url = page.url | absolute_url -%}
+{%- assign letters = page.title | split: '' -%}
+{%- capture bib_title -%}
+  {%- for char in letters -%}
+    {%- case char -%}
+      {%- when '&', '%', '$', '#', '_', '{', '}' -%}\{{ char }}
+      {%- when '\' -%}\textbackslash{}
+      {%- when '~' -%}\textasciitilde{}
+      {%- when '^' -%}\textasciicircum{}
+      {%- else -%}{{ char }}
+    {%- endcase -%}
+  {%- endfor -%}
+{%- endcapture -%}
+<details class="note-citation">
+  <summary>Cite this note</summary>
+  <p>{{ site.title | escape }} ({{ note_year }}). “{{ page.title | escape }}” <em>Research Notes</em>. <a href="{{ note_url | escape }}">{{ note_url | escape }}</a></p>
+  <pre tabindex="0" aria-label="BibTeX citation"><code id="note-bibtex">@misc{xu{{ note_year }}-{{ page.slug | slugify }},
+  author = {Xu, Haoran},
+  title = &#123;&#123;{{ bib_title | escape }}&#125;&#125;,
+  year = &#123;{{ note_year }}&#125;,
+  url = &#123;{{ note_url | escape }}&#125;,
+  note = {Research Notes}
+}</code></pre>
+  <div class="citation-actions" hidden>
+    <button type="button" class="copy-citation">Copy BibTeX</button>
+    <a download="{{ page.slug | slugify }}.bib">Download .bib</a>
+    <span role="status"></span>
+  </div>
+</details>

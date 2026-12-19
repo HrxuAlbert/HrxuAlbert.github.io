@@ -2,21 +2,31 @@
 layout: default
 ---
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-copy">
+  <div class="hero-identity">
     <h1 id="hero-title">Haoran Xu <span lang="zh-Hans">许浩然</span></h1>
     <p class="hero-affiliation">PhD Researcher, University of Glasgow</p>
-    <p class="hero-intro">I study how language models and multi-agent systems gather, communicate, and use evidence to make reliable decisions.</p>
-    <ul class="social-links" aria-label="Contact and profiles">
-      <li><a href="mailto:hr.xu.albert@gmail.com">Email</a></li>
-      <li><a href="https://scholar.google.co.uk/citations?user=0P97wsUAAAAJ&amp;hl=en">Google Scholar</a></li>
-      <li><a href="https://github.com/HrxuAlbert">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/haoran-xu-2454b0336/">LinkedIn</a></li>
-    </ul>
   </div>
+  <p class="hero-intro">I study how language models and multi-agent systems gather, communicate, and use evidence to make reliable decisions.</p>
+  <ul class="social-links" aria-label="Contact and profiles">
+    <li><a href="mailto:hr.xu.albert@gmail.com">Email</a></li>
+    <li><a href="https://scholar.google.co.uk/citations?user=0P97wsUAAAAJ&amp;hl=en">Google Scholar</a></li>
+    <li><a href="https://github.com/HrxuAlbert">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/haoran-xu-2454b0336/">LinkedIn</a></li>
+  </ul>
   <figure class="hero-portrait">
     <img src="{{ '/assets/profile.jpg' | relative_url }}" alt="Haoran Xu outdoors overlooking a city" width="800" height="800" fetchpriority="high">
   </figure>
 </section>
+
+{% assign latest_posts = site.posts | sort: 'date' | reverse | slice: 0, 3 %}
+{% assign latest = latest_posts | first %}
+{% if latest %}
+  <a class="latest-note" href="{{ latest.url | relative_url }}">
+    <span class="latest-label">Latest note</span>
+    <span class="latest-title">{{ latest.title | escape }}</span>
+    <span class="latest-arrow" aria-hidden="true">→</span>
+  </a>
+{% endif %}
 
 <section id="research" class="home-section" aria-labelledby="research-title">
   <div class="section-heading"><div><h2 id="research-title">Current research</h2></div><a href="#projects">Ongoing projects</a></div>
@@ -65,7 +75,6 @@ layout: default
 <section id="research-notes" class="home-section" aria-labelledby="notes-title">
   <div class="section-heading"><div><h2 id="notes-title">Research Notes</h2></div><a href="{{ '/notes/' | relative_url }}">All notes</a></div>
   <p class="section-intro">Research observations, experimental notes, and perspectives on evidence and AI evaluation.</p>
-  {% assign latest_posts = site.posts | sort: 'date' | reverse | slice: 0, 3 %}
   {% if latest_posts.size > 0 %}
     {% include post-list.html posts=latest_posts %}
   {% else %}

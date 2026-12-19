@@ -28,3 +28,8 @@ exclude:
   - scripts
   - LOCAL_NOTES.md
   - publish.sh
+  - .local-tools
+  - .env
+  - "*.log"
+  - "*.key"
+  - "*.pem"

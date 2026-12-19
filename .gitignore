@@ -1,6 +1,15 @@
 # Local-only files (never publish these to the public repo)
 LOCAL_NOTES.md
 publish.sh
+.local-tools/
+_drafts/*
+!_drafts/research-note-template.md
+.env
+.env.*
+*.log
+*.key
+*.pem
+__pycache__/
 
 # macOS
 .DS_Store

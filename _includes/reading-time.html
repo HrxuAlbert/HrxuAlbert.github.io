@@ -1,0 +1,2 @@
+{%- assign minutes = include.body | strip_html | number_of_words | divided_by: 220.0 | ceil | at_least: 1 -%}
+{{- minutes }} min read
