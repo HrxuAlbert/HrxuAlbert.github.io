@@ -1,0 +1,32 @@
+---
+layout: default
+---
+{% assign formats = site.pages | where: 'layout', 'archive' | sort: 'order' %}
+{% assign posts = site.posts | sort: 'date' | reverse %}
+{% if page.form %}{% assign posts = posts | where: 'type', page.form %}{% endif %}
+<div class="writing-index">
+  <header class="page-intro">
+    <div class="writing-title">
+      <h1>Writing</h1>
+      <a href="{{ '/writing/feed.xml' | relative_url }}" type="application/rss+xml" aria-label="RSS feed for all writing">RSS</a>
+    </div>
+    <p class="page-deck">{{ site.writing_intro | escape }}</p>
+  </header>
+  <nav class="writing-filters" aria-label="Filter writing by form">
+    {% for format in formats %}
+    <a href="{{ format.url | relative_url }}"{% if page.url == format.url %} aria-current="page"{% endif %}>{{ format.label | escape }}</a>
+    {% endfor %}
+  </nav>
+  {% assign years = posts | group_by_exp: 'post', 'post.date | date: "%Y"' %}
+  {% for year in years %}
+  <section class="writing-year" aria-labelledby="year-{{ year.name }}">
+    <h2 id="year-{{ year.name }}">{{ year.name }}</h2>
+    {% include post-list.html posts=year.items grouped=true %}
+  </section>
+  {% else %}
+  <p class="empty-writing">No {% if page.form %}{{ page.label | downcase }}{% else %}posts{% endif %} yet.{% if page.form %} <a href="{{ '/writing/' | relative_url }}">See all writing</a>{% endif %}</p>
+  {% endfor %}
+  {% if page.form == 'Research Note' %}
+  <p class="notes-policy"><a href="{{ '/copyright/#research-disclaimer' | relative_url }}">Research Disclaimer</a><a type="application/rss+xml" href="{{ '/notes/feed.xml' | relative_url }}">Research Notes RSS</a></p>
+  {% endif %}
+</div>

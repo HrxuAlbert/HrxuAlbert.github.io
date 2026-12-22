@@ -1,12 +1,21 @@
 <!doctype html>
-<html lang="{{ site.lang | default: 'en' }}">
+<html lang="{{ page.lang | default: site.lang | escape }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title | escape }} — {% endif %}{{ site.title | escape }}</title>
-  <meta name="description" content="{{ page.description | default: site.description | escape }}">
-  <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
+  {% assign summary = page.description | default: site.description %}
+  {% if page.layout == 'archive' %}{% assign summary = site.writing_intro %}{% endif %}
+  {% if page.layout == 'note' and page.description == nil %}
+    {% assign summary = page.excerpt | strip_html | strip | normalize_whitespace | truncate: 180 | default: page.title %}
+  {% endif %}
+  <meta name="description" content="{{ summary | escape }}">
+  <link rel="canonical" href="{{ page.redirect_to | default: page.url | absolute_url | escape }}">
+  {% if page.redirect_to %}<meta http-equiv="refresh" content="0; url={{ page.redirect_to | relative_url | escape }}">{% endif %}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }} · Writing" href="{{ '/writing/feed.xml' | relative_url }}">
+  {% if page.form == 'Research Note' or page.type == 'Research Note' or page.url == '/notes/' %}
   <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }} · Research Notes" href="{{ '/notes/feed.xml' | relative_url }}">
+  {% endif %}
   {% if page.layout == 'note' %}{% include note-meta.html %}{% endif %}
   <meta name="theme-color" content="#fdfcf9">
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
@@ -23,7 +32,7 @@
   {% if page.layout == 'note' %}<script defer src="{{ '/assets/notes.js' | relative_url }}"></script>{% endif %}
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" lang="en" href="#main">Skip to content</a>
   {% include header.html %}
   <main id="main" class="site-main" tabindex="-1">{{ content }}</main>
   {% include footer.html %}

@@ -1,12 +1,16 @@
 # Preflight the public source, including files Jekyll would silently skip.
 require 'date'
+require 'json'
 require 'uri'
 require 'yaml'
 
 module NoteSource
   SLUG = /[a-z0-9]+(?:-[a-z0-9]+)*/
   FIGURE = /[A-Za-z0-9][A-Za-z0-9_-]*\.(?:png|jpe?g|webp|gif|svg)/
-  FIELDS = %w[layout title date updated type tags description show_deck math toc paper_url
+  FORMS = ['Research Note', 'Essay', 'Short Note'].freeze
+  LANGUAGES = %w[en zh zh-Hans zh-Hant].freeze
+  ARCHIVES = %w[research-notes essays short-notes].freeze
+  FIELDS = %w[layout title date updated type lang translation_key tags description show_deck math toc paper_url
               code_url data_url image image_alt published].freeze
 
   def self.read(path)
@@ -28,6 +32,13 @@ module NoteSource
     reject = ->(reason) { abort "#{path}: #{reason}" }
     reject.call('unexpected metadata, keep private fields outside the repo') unless (fields.keys - FIELDS).empty?
     reject.call('expected note layout') unless fields.fetch('layout', 'note') == 'note'
+    reject.call('use Research Note, Essay or Short Note') unless FORMS.include?(fields.fetch('type', 'Research Note'))
+    reject.call('expected en, zh, zh-Hans or zh-Hant') unless LANGUAGES.include?(fields.fetch('lang', 'en'))
+    reject.call('reserved archive URL') if ARCHIVES.include?(slug)
+    if fields.key?('translation_key')
+      key = fields['translation_key']
+      reject.call('use a stable hyphenated translation_key') unless key.is_a?(String) && key.match?(/\A#{SLUG}\z/)
+    end
     reject.call('unpublished post in public source') unless fields.fetch('published', true) == true
     reject.call('date must match the filename') unless fields.fetch('date', date).to_s == date
     reject.call('future post') if Date.iso8601(date) > Date.today
@@ -55,11 +66,12 @@ module NoteSource
       reject.call('provide image_alt and a share image belonging to this note') unless
         fields['image_alt'] && fields['image'].to_s.match?(%r{\A/assets/notes/#{slug}/#{FIGURE}\z})
     end
-    reject.call('template text or empty body') if fields['title'] == 'A specific research question' ||
+    reject.call('template text or empty body') if ['A specific research question', 'Untitled'].include?(fields['title']) ||
       body.gsub(/^#+ .*/, '').strip.empty? || body.include?('<!-- prompt:')
     reject.call('unresolved draft callout') if body.match?(/^>\s*\[!todo\]/i)
     reject.call('check for private comments or local references') if
-      body.match?(%r{<!--|%%|obsidian://|file:///|/Users/|\.\./(?:Figures|Attachments|Drafts|Ready)/|!\[\[}i)
+      [body, *fields.values].join("\n").match?(%r{<!--|%%|obsidian://|file:///|/Users/|\.\./(?:Figures|Attachments|Drafts|Ready|Ideas|Published)/|!?\[\[[^\]\n]+\]\]}i)
+    fields
   rescue ArgumentError, URI::InvalidURIError
     abort "#{path}: invalid date or resource URL"
   end
@@ -78,14 +90,32 @@ module NoteSource
 
   def self.check_tree
     ENV['TZ'] = 'Europe/London'
+    # Templates in a public Git tree may contain only an empty front matter shell.
+    FORMS.each do |form|
+      path = "_drafts/#{form.downcase.tr(' ', '-')}-template.md"
+      next unless File.exist?(path)
+      expected = %(---\nlayout: note\ntitle: ""\ntype: "#{form}"\nlang: en\npublished: false\n---)
+      abort "#{path}: only blank templates belong in the public repository" unless
+        !File.symlink?(path) && File.read(path).strip == expected
+    end
     slugs = []
+    manifest = []
+    translations = {}
     Dir.glob('_posts/**/*', File::FNM_DOTMATCH).each do |path|
       next if %w[. .. .gitkeep .DS_Store].include?(File.basename(path))
       m = path.match(%r{\A_posts/(\d{4}-\d{2}-\d{2})-(#{SLUG})\.md\z})
       abort "#{path}: expected YYYY-MM-DD-slug.md" unless m && File.file?(path) && !File.symlink?(path)
       abort "#{path}: duplicate note slug" if slugs.include?(m[2])
       slugs << m[2]
-      check_post(path, m[1], m[2])
+      fields = check_post(path, m[1], m[2])
+      lang = fields.fetch('lang', 'en')
+      if (key = fields['translation_key'])
+        translations[key] ||= []
+        abort "#{path}: duplicate language for #{key}" if translations[key].include?(lang)
+        translations[key] << lang
+      end
+      manifest << {slug: m[2], date: m[1], type: fields.fetch('type', 'Research Note'),
+                   lang: lang, title: fields['title'], translation_key: fields['translation_key']}
     end
     Dir.glob('assets/notes/**/*', File::FNM_DOTMATCH).each do |path|
       next if %w[. .. .DS_Store].include?(File.basename(path))
@@ -94,7 +124,11 @@ module NoteSource
         !File.symlink?(path) && (m[2] ? File.file?(path) : File.directory?(path))
       check_image(path, allow_svg: true) if m[2]
     end
+    manifest
   end
 end
 
-NoteSource.check_tree if __FILE__ == $PROGRAM_NAME
+if __FILE__ == $PROGRAM_NAME
+  posts = NoteSource.check_tree
+  puts JSON.generate(posts) if ARGV == ['--manifest']
+end

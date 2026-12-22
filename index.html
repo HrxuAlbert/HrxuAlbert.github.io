@@ -22,8 +22,8 @@ layout: default
 {% assign latest = latest_posts | first %}
 {% if latest %}
   <a class="latest-note" href="{{ latest.url | relative_url }}">
-    <span class="latest-label">Latest note</span>
-    <span class="latest-title">{{ latest.title | escape }}</span>
+    <span class="latest-label">Latest writing</span>
+    <span class="latest-title" lang="{{ latest.lang | escape }}">{{ latest.title | escape }}</span>
     <span class="latest-arrow" aria-hidden="true">→</span>
   </a>
 {% endif %}
@@ -72,13 +72,12 @@ layout: default
           </ul>
 </section>
 
-<section id="research-notes" class="home-section" aria-labelledby="notes-title">
-  <div class="section-heading"><div><h2 id="notes-title">Research Notes</h2></div><a href="{{ '/notes/' | relative_url }}">All notes</a></div>
-  <p class="section-intro">Research observations, experimental notes, and perspectives on evidence and AI evaluation.</p>
+<section id="writing" class="home-section" aria-labelledby="notes-title">
+  <div id="research-notes" class="section-heading"><h2 id="notes-title">Writing</h2><a href="{{ '/writing/' | relative_url }}">All writing</a></div>
   {% if latest_posts.size > 0 %}
     {% include post-list.html posts=latest_posts %}
   {% else %}
-    <div class="empty-notes compact"><p>No notes published yet.</p></div>
+    <p class="empty-writing">No posts yet.</p>
   {% endif %}
 </section>
 

@@ -1,22 +1,7 @@
 ---
 layout: default
-title: Research Notes
-description: "Research questions, experimental observations, and perspectives on evidence and reliable AI decisions."
+title: Writing
 permalink: /notes/
+redirect_to: /writing/
 ---
-<div class="notes-index">
-  <header class="page-intro">
-    <h1>Research Notes</h1>
-    <p class="page-deck">A place for research questions, experimental observations, negative results, and ideas that are still taking shape.</p>
-  </header>
-  <section aria-labelledby="all-notes-title">
-    <div class="section-heading"><h2 id="all-notes-title">All notes</h2><a href="{{ '/notes/feed.xml' | relative_url }}" type="application/rss+xml">RSS feed</a></div>
-    {% assign posts = site.posts | sort: 'date' | reverse %}
-    {% if posts.size > 0 %}
-      {% include post-list.html posts=posts show_tags=true %}
-    {% else %}
-      <div class="empty-notes"><h3>No notes published yet.</h3><p>Future notes will distinguish observations from hypotheses, interpretations, and limitations.</p><a href="{{ '/#research' | relative_url }}">Current research</a></div>
-    {% endif %}
-  </section>
-  <p class="notes-policy"><a href="{{ '/copyright/#research-disclaimer' | relative_url }}">Research Disclaimer</a></p>
-</div>
+<p class="legacy-writing">Research Notes is now part of <a href="{{ '/writing/' | relative_url }}">Writing</a>.</p>

@@ -8,7 +8,7 @@ noteContent.querySelectorAll(':scope > p > img:only-child, :scope > table').forE
   const block = image ? media.parentElement : media;
   if (image && block.textContent.trim()) return;
   const next = block.nextElementSibling;
-  const label = image ? /^(?:Figure|Fig\.)\s+\d+\b/i : /^Table\s+\d+\b/i;
+  const label = image ? /^(?:(?:Figure|Fig\.)\s+\d+\b|[图圖]\s*\d+)/i : /^(?:Table\s+\d+\b|表\s*\d+)/i;
   const text = next?.querySelector(':scope > em:only-child');
   const captioned = next?.tagName === 'P' && text &&
     next.textContent.trim() === text.textContent.trim() && label.test(text.textContent.trim());

@@ -4,6 +4,8 @@ publish.sh
 .local-tools/
 _drafts/*
 !_drafts/research-note-template.md
+!_drafts/essay-template.md
+!_drafts/short-note-template.md
 .env
 .env.*
 *.log

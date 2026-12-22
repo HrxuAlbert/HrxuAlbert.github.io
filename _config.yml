@@ -6,7 +6,8 @@ lang: en
 timezone: Europe/London
 markdown: kramdown
 highlighter: rouge
-permalink: /notes/:title/
+permalink: /writing/:title/
+writing_intro: "I like figuring things out. Sometimes I write about them."
 future: false
 show_drafts: false
 strict_front_matter: true
@@ -20,6 +21,13 @@ defaults:
     values:
       layout: note
       type: Research Note
+      lang: en
+  # Keep the first article and its RSS GUID at the URL shared before Writing.
+  - scope:
+      path: "_posts/2026-12-19-choice-and-review.md"
+      type: posts
+    values:
+      permalink: /notes/choice-and-review/
 exclude:
   - README.md
   - Gemfile
@@ -29,6 +37,14 @@ exclude:
   - LOCAL_NOTES.md
   - publish.sh
   - .local-tools
+  # The private writing vault stays outside this repository.
+  - Drafts
+  - Ready
+  - Ideas
+  - Attachments
+  - Figures
+  - Templates
+  - Published
   - .env
   - "*.log"
   - "*.key"

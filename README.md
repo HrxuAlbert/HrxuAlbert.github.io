@@ -1,139 +1,130 @@
-# Haoran Xu — academic homepage
+# Haoran Xu — academic homepage and Writing
 
-Personal academic website at <https://hrxualbert.github.io/>. GitHub Pages
-builds **`main`, repository root** with its existing Jekyll branch build.
-No new deployment workflow, frontend framework, or backend is required.
+Personal site at <https://hrxualbert.github.io/>. GitHub Pages builds the
+repository root on `main` with Jekyll. The homepage keeps the academic profile,
+research, publications, projects and background together. Writing is a personal
+archive open to any subject. The homepage links to the newest post and lists
+the latest three.
 
-## Architecture
+## Writing
 
-```text
-index.html                  Homepage with Liquid-powered latest notes
-_config.yml                 Site settings and /notes/:title/ permalinks
-_layouts/default.html       Shared document shell
-_layouts/note.html          Markdown article layout
-_includes/                  Navigation, footer, shared post listing
-_posts/                     Published YYYY-MM-DD-slug.md files
-_drafts/                    Public, empty Markdown template
-notes/index.html            Automatic notes index
-notes/feed.xml              RSS 2.0 summaries for the latest 20 notes
-copyright/index.html        Copyright, reuse, contact details and research disclaimer
-assets/site.css             Shared visual design and homepage styles
-assets/notes.css            Article typography, code, figures, tables
-assets/notes.js             Contents, BibTeX controls, scrolling and math
-assets/profile.jpg          Existing profile photograph
-scripts/check_notes.rb      Article metadata and image checks
-scripts/check_site.py       Build and publishing-workflow checks
-```
+`/writing/` lists all published posts, newest first and grouped by year.
+Each filter is a static page with its own URL. Navigation and the archive work
+without JavaScript. The introduction is `writing_intro` in `_config.yml`.
 
-Both lists use `site.posts`, newest first. The homepage links to the newest
-note below the profile and lists the latest three under Research Notes.
-The index shows all published notes. When no notes are published, the
-profile link disappears and both lists show an introductory message.
+| Form in Markdown | Archive | Reading experience |
+| --- | --- | --- |
+| `Research Note` | `/writing/research-notes/` | Optional maths, figures, code, linked resources, collapsible citation with BibTeX and the Research Disclaimer |
+| `Essay` | `/writing/essays/` | Left-aligned serif title, prose, optional images, references and footnotes |
+| `Short Note` | `/writing/short-notes/` | Title, date and as little as one sentence, without a deck |
 
-The site footer links to `/copyright/`. The archive links directly to the
-research disclaimer. Each note shows its original publication year below
-the citation, alongside the same disclaimer used on the copyright page.
-Edit `_includes/research-disclaimer.html` to keep the two copies in sync.
-Identify any separate licence or credit next to the material it covers.
+All three use `_posts/`, `_layouts/note.html`, `_includes/post-list.html`
+and the shared styles in `assets/site.css` and `assets/notes.css`.
+`_layouts/archive.html` reads the four pages in `writing/` to build the filters.
+`_layouts/default.html` supplies the document shell, navigation and footer.
+The footer links to `/copyright/`. The research notice is shared between
+research notes and the reuse policy through `_includes/research-disclaimer.html`.
 
-The Gemfile pins Jekyll 3.10.0, Kramdown, its GFM parser, Liquid, and Rouge to
-the [GitHub Pages core versions](https://pages.github.com/versions/). WEBrick
-supports local preview. No custom Jekyll plugins are used. KaTeX 0.19.1 is
-loaded from jsDelivr with integrity checks **only on articles with `math: true`**.
-The homepage and notes index need no JavaScript or external fonts.
-`assets/site.css` defines the shared warm background, link colours and
-typefaces. Headings and metadata use a system sans serif. Reading passages
-use a serif face. Article-specific layout rules live in `assets/notes.css`.
+### Permanent links and subscriptions
+
+- New posts live at `/writing/<slug>/`, regardless of form, topic or language.
+  Keep the filename when revising a post. The title can change.
+- The first research note keeps `/notes/choice-and-review/` through a scoped
+  default in `_config.yml`. Preserve that filename, URL, RSS identifier and
+  the interactive assets in `assets/choice-and-review/`.
+- The old `/notes/` page points to `/writing/` with a canonical URL, immediate
+  HTML refresh and ordinary link. The original `/#research-notes` anchor works.
+- `/writing/feed.xml` includes every form. `/notes/feed.xml` continues to carry
+  research notes only. Both use `_layouts/feed.xml` for the latest 20 entries
+  in each scope and use canonical URLs as RSS identifiers.
 
 ## Preview locally
 
-Use Ruby (preferably a maintained Ruby 3.3 installation) and Bundler:
+Use Ruby and Bundler. The Gemfile pins Jekyll 3.10.0 and related components.
+The site uses the built-in GitHub Pages build with no custom plugins.
 
 ```bash
 bundle install
 bundle exec jekyll serve --host 127.0.0.1
 ```
 
-Open <http://127.0.0.1:4000/> and <http://127.0.0.1:4000/notes/>. Jekyll rebuilds
-when source files change; restart after changing `_config.yml`. Opening the
-source `index.html` directly or serving the repository with a plain file server
-will not process Liquid or Markdown. Only serve `_site` if using a static server.
+Open <http://127.0.0.1:4000/> and <http://127.0.0.1:4000/writing/>.
+Restart after changing `_config.yml`. If using a static file server, build
+first and serve only `_site/`. Never serve the repository or a private vault.
 
-## Publish one Markdown article
+## Write and review one post
 
-1. Write outside this public checkout. You can copy the blank
-   `_drafts/research-note-template.md` to a private folder.
-2. Review the wording, citations and permission to share each figure. Remove
-   editing prompts, private comments and the local `published: false` flag from
-   the approved copy. Save it as `_posts/YYYY-MM-DD-your-slug.md`.
-3. Check the local preview and run the validation commands below. Review exactly
-   which paths and changes will be included, including new images.
-4. Push only approved changes to a feature branch. The source becomes public
-   at that point. After PR review and merge into `main`, Pages builds the site,
-   homepage list, archive and feed automatically.
+1. Write privately in Markdown, for example in a separate Obsidian vault.
+   The three blank starting points are
+   [Research Note](_drafts/research-note-template.md),
+   [Essay](_drafts/essay-template.md) and
+   [Short Note](_drafts/short-note-template.md).
+   Copy one outside the checkout. Keep `published: false` on the private draft.
+2. Choose a title and a unique slug made of lowercase ASCII letters, digits
+   and single hyphens. The slugs `research-notes`, `essays` and `short-notes`
+   belong to the archive. Keep a separate slug for each language version.
+3. Review the text, sources and every image. Turn private links into ordinary
+   Markdown, remove private fields, editor comments and template prompts, and
+   export only the approved copy to `_posts/YYYY-MM-DD-slug.md`. Remove
+   `published: false` from that copy. The date comes from the filename
+   (Europe/London). If supplied, `date` must match it. Future dates are rejected.
+4. Check the local preview, run the tests below and review the exact file
+   list including untracked files. Push only with the author's approval.
+   Pushing to a public branch exposes the source immediately. After review
+   and merge into `main`, GitHub Pages rebuilds the site and both feeds.
 
-```yaml
+A complete short post can be as small as this example.
+
+```markdown
 ---
 layout: note
-title: "Your article title"
-date: 2026-11-16
-type: "Experiment Note"
-tags:
-  - agent-evaluation
-description: "The question and scope of this note."
-math: false
+title: "短记标题"
+type: "Short Note"
+lang: zh-Hans
 ---
+
+一句话也可以成篇。
 ```
 
-Type defaults to `Research Note`. Other labels include Experiment Note, Negative
-Result, Paper Commentary, Research Perspective, Reproducibility Note and
-Research Reflection. A short `description` appears under the title, in both
-listings, in the RSS feed and in shared links.
+Choose the main language with `lang` (`en`, `zh`, `zh-Hans` or `zh-Hant`).
+The site navigation stays in English. Mixed writing can use
+`<span lang="en">…</span>` or `<span lang="zh">…</span>` for a language
+change. If a translation exists, set the same `translation_key` such as
+`margin-notes` in both posts and give each a different language. Published
+versions link to each other automatically. A single version can stand alone.
 
-| Optional field | Purpose |
+The defaults are `layout: note`, `type: Research Note` and `lang: en`.
+A title and body are sufficient. There is no minimum length or required topic.
+
+| Optional field | Effect |
 | --- | --- |
-| `show_deck` | Set to `false` to keep the description in listings, RSS and sharing metadata without repeating the opening under the title. |
-| `updated` | A substantive revision date in YYYY-MM-DD format. Keep the original date and filename. |
-| `paper_url`, `code_url`, `data_url` | Public HTTPS links shown below the introduction. Omit unused fields. |
-| `image`, `image_alt` | An approved image such as `/assets/notes/your-slug/cover.png` and its alt text for Open Graph. The default is the public profile photo. |
-| `toc` | The page offers a collapsible list of section links for three or more level-two headings. Use `true` to include shorter notes or `false` to disable it. |
-| `math`, `tags` | Enable KaTeX with `math: true` and list topics as YAML strings. |
+| `description` | A short introduction in lists, feeds and sharing metadata. Without it, feeds and sharing metadata fall back to the opening or title, and lists stay compact. |
+| `show_deck` | Use `false` to omit the introduction below the title. Short notes always omit it. |
+| `updated` | Date of a substantive revision, in YYYY-MM-DD format. |
+| `math` | Use `true` to load KaTeX on this article. |
+| `toc` | Research notes offer a collapsible contents list with three or more level-two headings. Use `true` to opt in with one or more sections on any post or `false` to opt out. |
+| `paper_url`, `code_url`, `data_url` | Public HTTPS links to related resources. |
+| `image`, `image_alt` | A share image such as `/assets/notes/your-slug/cover.png` and its description. Link previews otherwise use the profile photo. |
+| `tags` | A legacy list of strings. Tags are optional and hidden from the reading interface. |
 
-Reading time uses roughly 220 English words per minute. The citation section
-includes plain text and BibTeX with the original year and canonical URL. Copy
-and download controls work in the browser. The underlying citation is also
-readable without JavaScript.
+English research notes show an estimate at 220 words per minute. The
+citation includes the original year and permanent link. The reference and
+BibTeX remain readable without the copy and download controls.
 
-The filename determines a stable URL such as `/notes/your-slug/`. Use lowercase
-letters, numbers and single hyphens. Keep the slug unique and unchanged even
-when editing the title. Match the date to the filename using Europe/London
-calendar dates. The release checks reject future or unpublished posts in
-`_posts/`. Scheduling is disabled.
+### Privacy
 
-Scientific content requires Haoran Xu's review before publication. Clearly
-distinguish observations, hypotheses, interpretations, and limitations. Verify
-citations and publication statuses; do not publish private logs, unreviewed
-manuscripts, credentials, or collaborator material without permission.
-
-## Drafts
-
-Only the blank template is tracked in `_drafts/`. To preview that template locally:
-
-```bash
-bundle exec jekyll serve --host 127.0.0.1 --drafts --unpublished
-```
-
-Those flags are **local preview only**. Normal builds omit drafts and posts
-marked `published: false`. Files in `assets/` can still appear in the output
-even if the note is hidden. Keep original material and unreviewed attachments
-outside this repository. Keep `_site` out of Git.
+Keep private drafts, source data, unreviewed attachments and editor settings
+outside this public repository. `published: false`, `_drafts/` and future dates
+affect rendering only. Committed files are public on GitHub and static assets
+can be served even when a post is hidden. Only the three blank templates
+belong in `_drafts/`. Never sync a vault into this checkout. Check the rights
+to publish quotations, images and collaborators' material.
 
 ## Figures, code, tables, and mathematics
 
-Use the description as a short introduction. Open the body with a concrete
-example or comparison and start sections at `##`. The layout supplies the
-`h1` title. The archive retains tags. The article keeps its title, dates,
-reading time and resource links together above the opening paragraph.
+The layout supplies the title. If sections are useful, start with `##`.
+Footnotes use Kramdown syntax such as `text[^1]` with a separate
+`[^1]: Source or comment.` paragraph below.
 
 Paragraphs and captions use a reading column up to 620 px wide. Figures and
 multi-column tables can extend to 824 px. Use ordinary Markdown for headings,
@@ -149,7 +140,7 @@ digits, hyphens or underscores and a lowercase image extension.
 ```
 
 For a numbered caption, add a separate italic paragraph immediately below
-a standalone Markdown image or table. Begin it with `Figure 1.` or `Table 1.`
+a standalone Markdown image or table. Begin it with `Figure 1.`, `Table 1.`, `图 1.` or `表 1.`
 and use the appropriate number. With JavaScript enabled, the page groups the
 caption and its image or table in a figure. Both remain readable without it.
 
@@ -159,7 +150,7 @@ caption and its image or table in a figure. Both remain readable without it.
 *Figure 1. Identify the comparison, the units and the relevant conditions.*
 ```
 
-Semantic HTML is also supported (relative URL filters work here):
+Semantic HTML also supports relative URL filters.
 
 ```html
 <figure>
@@ -170,7 +161,7 @@ Semantic HTML is also supported (relative URL filters work here):
 ```
 
 Set `math: true` for LaTeX. Kramdown accepts `$$ ... $$` inline within a
-paragraph, or on separate lines for a display equation:
+paragraph, or on separate lines for a display equation.
 
 ```text
 Inline: $$p(y \mid e)$$.
@@ -180,7 +171,7 @@ $$
 $$
 ```
 
-Math requires access to the pinned KaTeX CDN; if it is blocked, the source
+Math uses KaTeX 0.19.1 from jsDelivr with integrity checks. If blocked, the source
 notation remains visible. Code blocks are excluded from math rendering.
 When showing literal Liquid syntax in articles, wrap it in Liquid `raw` /
 `endraw` tags so Jekyll does not evaluate it.
@@ -196,8 +187,8 @@ git diff --check
 The checks use Python 3, Ruby and the installed bundle. The source check
 validates dates, URLs, metadata and figure paths. The rendering check
 builds the real site, then builds a temporary copy with test-only posts to check
-ordering, latest-post synchronization, metadata, stable URLs, Markdown features,
-RSS, citations, share links, nested assets and exclusion of unpublished material.
+the three forms, year grouping, latest-post links, language pairs, stable URLs,
+both RSS feeds, citations, images, Markdown features and draft isolation.
 External sources and permissions still need human review. Fixtures never enter the
 real `_posts` directory. It also checks that the profile photo survives the
 build byte-for-byte and that the retired learning-contributions directory is
@@ -209,11 +200,4 @@ YAML front matter is valid, and required gems match the lockfile. Do not add
 custom plugins or a new deployment workflow to fix a content error. To clear
 stale local output, run `bundle exec jekyll clean`, then rebuild. Check nested
 asset URLs for missing `relative_url` and file-name case mismatches. An unchanged
-page may also be browser-cached; wait for the deployment to complete and reload.
-
-The learning-contributions feature has been removed, including its page,
-activity data, and maintenance documentation. After this change is merged
-and deployed, `/learning-contributions/` and its JSON endpoint will no longer
-be available; old Notion embeds will stop working. This is an intentional
-removal, with no replacement route or data redirect. Earlier Git history
-remains unchanged.
+page may also be browser-cached. Wait for the deployment to complete and reload.

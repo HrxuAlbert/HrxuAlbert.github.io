@@ -1,37 +1,47 @@
 ---
 layout: default
 ---
-<article class="note-page">
+{% assign research = false %}
+{% if page.type == 'Research Note' %}{% assign research = true %}{% endif %}
+<article class="note-page {{ page.type | slugify }}">
   <header class="note-header">
-    <div class="entry-meta">
-      <span class="note-type">{{ page.type | default: 'Research Note' | escape }}</span>
-      <span class="note-timing"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%-d %B %Y' }}</time> &middot; {% include reading-time.html body=content %}</span>
+    <div class="entry-meta" lang="en">
+      <span class="note-type">{{ page.type | escape }}</span>
+      <span class="note-timing"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%-d %B %Y' }}</time>{% if research and page.lang == 'en' %} &middot; {% include reading-time.html body=content %}{% endif %}</span>
+      {% if page.translation_key %}
+        {% assign versions = site.posts | where: 'translation_key', page.translation_key %}
+        {% for version in versions %}{% unless version.url == page.url %}
+        <a rel="alternate" lang="{{ version.lang }}" hreflang="{{ version.lang }}" href="{{ version.url | relative_url }}">{% if version.lang == 'en' %}English{% elsif version.lang == 'zh-Hant' %}繁體中文{% else %}中文{% endif %}</a>
+        {% endunless %}{% endfor %}
+      {% endif %}
     </div>
     <h1>{{ page.title | escape }}</h1>
-    {% if page.description and page.show_deck != false %}<p class="note-deck">{{ page.description | escape }}</p>{% endif %}
-    {% if page.updated %}<p class="note-updated">Last updated <time datetime="{{ page.updated | date_to_xmlschema }}">{{ page.updated | date: '%-d %B %Y' }}</time></p>{% endif %}
+    {% if page.description and page.show_deck != false and page.type != 'Short Note' %}<p class="note-deck">{{ page.description | escape }}</p>{% endif %}
+    {% if page.updated %}<p class="note-updated" lang="en">Last updated <time datetime="{{ page.updated | date_to_xmlschema }}">{{ page.updated | date: '%-d %B %Y' }}</time></p>{% endif %}
     {% if page.paper_url or page.code_url or page.data_url %}
-    <ul class="note-resources" aria-label="Related resources">
+    <ul class="note-resources" lang="en" aria-label="Related resources">
       {% if page.paper_url %}<li><a href="{{ page.paper_url | escape }}">Related paper <span aria-hidden="true">↗</span></a></li>{% endif %}
       {% if page.code_url %}<li><a href="{{ page.code_url | escape }}">Code <span aria-hidden="true">↗</span></a></li>{% endif %}
       {% if page.data_url %}<li><a href="{{ page.data_url | escape }}">Data <span aria-hidden="true">↗</span></a></li>{% endif %}
     </ul>
     {% endif %}
   </header>
-  {% unless page.toc == false %}
+  {% if page.toc or research and page.toc != false %}
   <details class="note-toc" data-min-sections="{% if page.toc %}1{% else %}3{% endif %}" hidden>
-    <summary>On this page</summary>
+    <summary lang="en">On this page</summary>
     <nav aria-label="On this page"><ol></ol></nav>
   </details>
-  {% endunless %}
+  {% endif %}
   <div class="note-content">{{ content }}</div>
+  {% if research %}
   {% include note-citation.html %}
-  <aside class="note-notices" aria-labelledby="research-disclaimer">
+  <aside class="note-notices" lang="en" aria-labelledby="research-disclaimer">
     <h2 id="research-disclaimer">Research Disclaimer</h2>
     {% include research-disclaimer.html %}
     <p class="note-rights">© {{ page.date | date: '%Y' }} {{ site.title | escape }}. All rights reserved unless otherwise stated.
       <a href="{{ '/copyright/' | relative_url }}">Copyright &amp; Reuse</a>
     </p>
   </aside>
-  <footer class="note-end"><a href="{{ '/notes/' | relative_url }}">← Back to research notes</a><a href="mailto:hr.xu.albert@gmail.com">Discuss this note by email ↗</a></footer>
+  {% endif %}
+  <footer class="note-end" lang="en"><a href="{{ '/writing/' | relative_url }}">← All writing</a>{% if research %}<a href="mailto:hr.xu.albert@gmail.com">Discuss this note by email ↗</a>{% endif %}</footer>
 </article>

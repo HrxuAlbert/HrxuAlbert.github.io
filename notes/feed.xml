@@ -1,23 +1,7 @@
 ---
-layout: null
+layout: feed
+title: Research Notes
 permalink: /notes/feed.xml
+archive: /writing/research-notes/
+form: Research Note
 ---
-<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>{{ site.title | xml_escape }} · Research Notes</title>
-    <link>{{ '/notes/' | absolute_url | xml_escape }}</link>
-    <atom:link href="{{ page.url | absolute_url | xml_escape }}" rel="self" type="application/rss+xml"/>
-    <description>{{ site.description | xml_escape }}</description>
-    <language>{{ site.lang | xml_escape }}</language>
-    {% assign notes = site.posts | sort: 'date' | reverse %}{% for post in notes limit:20 %}
-    <item>
-      <title>{{ post.title | xml_escape }}</title>
-      <link>{{ post.url | absolute_url | xml_escape }}</link>
-      <guid isPermaLink="true">{{ post.url | absolute_url | xml_escape }}</guid>
-      <pubDate>{{ post.date | date: '%a, %d %b %Y %H:%M:%S %z' }}</pubDate>
-      <description>{% if post.description %}{{ post.description | xml_escape }}{% else %}{{ post.excerpt | strip_html | strip | xml_escape }}{% endif %}</description>
-    </item>
-    {% endfor %}
-  </channel>
-</rss>

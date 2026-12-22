@@ -1,0 +1,25 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.title | xml_escape }} · {{ page.title | xml_escape }}</title>
+    <link>{{ page.archive | absolute_url | xml_escape }}</link>
+    <atom:link href="{{ page.url | absolute_url | xml_escape }}" rel="self" type="application/rss+xml"/>
+    <description>{{ site.writing_intro | xml_escape }}</description>
+    <language>{{ site.lang | xml_escape }}</language>
+    {% assign posts = site.posts | sort: 'date' | reverse -%}
+    {% if page.form %}{% assign posts = posts | where: 'type', page.form %}{% endif -%}
+    {% for post in posts limit:20 %}
+    <item xml:lang="{{ post.lang | xml_escape }}">
+      <title>{{ post.title | xml_escape }}</title>
+      <link>{{ post.url | absolute_url | xml_escape }}</link>
+      <guid isPermaLink="true">{{ post.url | absolute_url | xml_escape }}</guid>
+      <pubDate>{{ post.date | date: '%a, %d %b %Y %H:%M:%S %z' }}</pubDate>
+      <category>{{ post.type | xml_escape }}</category>
+      <description>{% if post.description %}{{ post.description | xml_escape }}{% else %}{{ post.excerpt | strip_html | strip | normalize_whitespace | truncate: 280 | default: post.title | xml_escape }}{% endif %}</description>
+    </item>
+    {% endfor %}
+  </channel>
+</rss>
