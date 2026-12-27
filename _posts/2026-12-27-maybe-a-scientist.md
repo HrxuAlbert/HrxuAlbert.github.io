@@ -9,9 +9,9 @@ show_deck: false
 date: '2026-12-27'
 ---
 
-*Dear Professor Xu,*
+“Dear Professor Xu,”
 
-Oh God. Another junk email.
+*Oh God. Another junk email.*
 
 I was working on my research when the notification popped up in the top right corner of my screen.
 
@@ -67,7 +67,7 @@ We are all in a hurry. So am I.
 
 If anything, AI has made me feel I ought to hurry up even more. I spend so much time trying to get through everything people expect of me that I sometimes forget to ask myself what I actually want to do.
 
-What would I do just for the love of it, even if I never earned a penny from it?
+*What would I do just for the love of it, even if I never earned a penny from it?*
 
 I think we could probably be a little braver while we’re young. Try working in a different field. Play around with a new technology. Have a go at something we’d never even heard of a week ago.
 
