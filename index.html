@@ -1,18 +1,25 @@
 ---
 layout: default
+tagline: AI Agent Reliability · University of Glasgow
+academic_updated: 2026-12-31
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-identity">
     <h1 id="hero-title">Haoran Xu <span lang="zh-Hans">许浩然</span></h1>
     <p class="hero-affiliation">PhD Researcher, University of Glasgow</p>
   </div>
-  <p class="hero-intro">I study how language models and multi-agent systems gather, communicate, and use evidence to make reliable decisions.</p>
-  <ul class="social-links" aria-label="Contact and profiles">
-    <li><a href="mailto:hr.xu.albert@gmail.com">Email</a></li>
-    <li><a href="https://scholar.google.co.uk/citations?user=0P97wsUAAAAJ&amp;hl=en">Google Scholar</a></li>
-    <li><a href="https://github.com/HrxuAlbert">GitHub</a></li>
-    <li><a href="https://www.linkedin.com/in/haoran-xu-2454b0336/">LinkedIn</a></li>
-  </ul>
+  <p class="hero-intro">When do AI agents have enough evidence to act? I study how they make decisions when key facts are missing or sources disagree.</p>
+  <div class="social-links">
+    <ul aria-label="Contact">
+      <li><a href="mailto:{{ site.academic_email | escape }}">Academic email</a></li>
+      <li><a href="mailto:{{ site.personal_email | escape }}">Personal email</a></li>
+    </ul>
+    <ul aria-label="Profiles">
+      <li><a href="{{ site.scholar_url | escape }}">Google Scholar</a></li>
+      <li><a href="https://github.com/HrxuAlbert">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/haoran-xu-2454b0336/">LinkedIn</a></li>
+    </ul>
+  </div>
   <figure class="hero-portrait">
     <img src="{{ '/assets/profile.jpg' | relative_url }}" alt="Haoran Xu outdoors overlooking a city" width="800" height="800" fetchpriority="high">
   </figure>
@@ -29,47 +36,103 @@ layout: default
 {% endif %}
 
 <section id="research" class="home-section" aria-labelledby="research-title">
-  <div class="section-heading"><div><h2 id="research-title">Current research</h2></div><a href="#projects">Ongoing projects</a></div>
-  <div class="research-themes">
-    <article><h3>Evidence-aware decision making</h3><p>When do model judgements go beyond what the evidence supports? I study unsupported commitment, conflicting evidence, and when rejection or abstention is warranted.</p></article>
-    <article><h3>Multi-agent evidence communication</h3><p>How is distributed evidence selected, summarised, communicated, and integrated? I examine information loss, distortion, and unsupported conclusions across agent reports and decisions.</p></article>
-    <article><h3>LLM and agent evaluation</h3><p>How can we distinguish well-supported decisions from lucky outcomes? I build evaluations that expose evidence gaps and help people decide when human review is needed.</p></article>
+  <div class="section-heading">
+    <h2 id="research-title">Current research</h2>
+    <a href="#fact2act">View Fact2Act</a>
   </div>
-  <p class="research-next">I am moving towards reinforcement learning and post-training to improve how models act on conflicting or incomplete evidence, using these evaluations as training targets and checks.</p>
+  <div class="research-themes">
+    <article>
+      <h3>Evidence and decision making</h3>
+      <p>When should an agent act on what it knows, seek more evidence, or abstain?</p>
+    </article>
+    <article>
+      <h3>Multi-agent systems</h3>
+      <p>I trace how agents summarize evidence for one another and test which omissions or distortions change the team’s decision.</p>
+    </article>
+    <article>
+      <h3>Agent evaluation</h3>
+      <p>Did the agent succeed for the right reasons? I test whether it revises its decision when a key fact changes.</p>
+    </article>
+  </div>
+  <p class="research-next">I’m exploring whether reinforcement learning during post-training can help agents recognize when they need more evidence.</p>
+</section>
+
+<section id="projects" class="home-section" aria-labelledby="projects-title">
+  <div class="section-heading">
+    <h2 id="projects-title">Research projects</h2>
+    <a href="#things-ive-built">Things I’ve built</a>
+  </div>
+  <ul class="project-list">
+    <li id="fact2act">
+      <h3 class="project-name">Fact2Act</h3>
+      <p class="project-title">When Do Decision Agents Follow a Reviewer Against the Quoted Evidence?</p>
+      <p class="project-desc">I built a framework to evaluate AI agents in a procurement workflow. In each of 36 scripted scenarios, I vary a reviewer’s assessment while keeping the supplier’s quote fixed. I track how the purchasing agent evaluates each requirement and whether it submits a plan, declines the offer, or asks for clarification.</p>
+      <p class="project-desc">The evaluation also covers 50 lines from real supplier quotes. Separate experiments vary model size, reasoning effort, and which parts of a quote the reviewing agents can see.</p>
+      <p class="project-link">
+        <a href="https://github.com/HrxuAlbert/Fact2Act">Code &amp; Data</a>
+        <span>Unpublished manuscript with Lei Zhang and Iadh Ounis</span>
+      </p>
+      <p class="reproduction">The <a href="https://github.com/HrxuAlbert/Fact2Act/blob/main/reproduce.py">reproduction script</a> rebuilds the contents of 11 tables and one figure from saved outputs without calling a model.</p>
+    </li>
+    <li>
+      <h3 class="project-name">CRSE / FBA Encoder</h3>
+      <p class="project-desc">I used contrastive learning to fine-tune a sentence encoder on paraphrases and deliberately altered claims. We used it to test whether agents that reached the same verdict gave compatible explanations.</p>
+      <p class="project-link"><a href="https://github.com/HrxuAlbert/FBA_ENCODER">Encoder code</a></p>
+    </li>
+  </ul>
 </section>
 
 <section id="publications" class="home-section" aria-labelledby="publications-title">
-  <div class="section-heading"><div><h2 id="publications-title">Publications and preprints</h2></div><a href="https://scholar.google.co.uk/citations?user=0P97wsUAAAAJ&amp;hl=en">Google Scholar</a></div>
+  <div class="section-heading">
+    <h2 id="publications-title">Publications and preprints</h2>
+    <a href="{{ site.scholar_url | escape }}">Google Scholar</a>
+  </div>
   <ul class="work-list">
-            <li>
-              <h3 class="work-title">Certifiable Semantic Agreement Among LLM Agents: What the Admissibility Instrument Decides</h3>
-              <div class="work-meta"><strong>Haoran Xu</strong>, Lei Zhang, Iadh Ounis, Xianbin Wang</div>
-              <div class="work-meta">Submitted to Transactions on Machine Learning Research (TMLR). arXiv preprint arXiv:2606.07316, 2026</div>
-              <div class="work-links">
-                <a href="https://arxiv.org/abs/2606.07316" target="_blank" rel="noopener noreferrer">arXiv</a> ·
-                <a href="https://arxiv.org/pdf/2606.07316" target="_blank" rel="noopener noreferrer">pdf</a>
-              </div>
-            </li>
-            <li>
-              <h3 class="work-title">Cherry-pick Override: LLM Judges Under-use the Non-Directional Verdicts Their Contract Authorizes</h3>
-              <div class="work-meta"><strong>Haoran Xu</strong></div>
-              <div class="work-meta">arXiv preprint arXiv:2606.07834, 2026</div>
-              <div class="work-links">
-                <a href="https://arxiv.org/abs/2606.07834" target="_blank" rel="noopener noreferrer">arXiv</a> ·
-                <a href="https://arxiv.org/pdf/2606.07834" target="_blank" rel="noopener noreferrer">pdf</a> ·
-                <a href="https://github.com/HrxuAlbert/cherry-pick-override" target="_blank" rel="noopener noreferrer">code</a>
-              </div>
-            </li>
-            <li>
-              <h3 class="work-title">A Multi-Round Voting Consensus Framework via Evolutionary Game Theory and Score Completion</h3>
-              <div class="work-meta"><strong>Haoran Xu</strong>, Zhongxu Dong, Yixuan Fan, Huanyu Wu, Qiming Li, Yao Sun, Lei Zhang</div>
-              <div class="work-meta">IEEE International Conference on Communications Workshops (ICC Workshops, SecCPS), Glasgow, 2026</div>
-              <div class="work-links">
-                <a href="https://doi.org/10.1109/ICCWorkshops63917.2026.11586390" target="_blank" rel="noopener noreferrer">paper</a> ·
-                <a href="https://eprints.gla.ac.uk/388443/" target="_blank" rel="noopener noreferrer">accepted version</a>
-              </div>
-            </li>
-          </ul>
+    <li>
+      <h3 class="work-title">Cherry-pick Override: LLM Judges Under-use the Non-Directional Verdicts Their Contract Authorizes</h3>
+      <div class="work-meta"><strong>Haoran Xu</strong></div>
+      <div class="work-meta">arXiv preprint, 2026</div>
+      <p class="work-summary">On 150 AVeriTeC claims labeled “Conflicting,” the share of one-sided verdicts ranged from 21.3% to 48.0% across the four language models I tested.</p>
+      <div class="work-links">
+        <a href="https://arxiv.org/abs/2606.07834v2">arXiv:2606.07834v2</a> ·
+        <a href="https://arxiv.org/pdf/2606.07834v2">PDF</a> ·
+        <a href="https://github.com/HrxuAlbert/cherry-pick-override">Code &amp; Data</a>
+      </div>
+    </li>
+    <li>
+      <h3 class="work-title">Certifiable Semantic Agreement Among LLM Agents: What the Admissibility Instrument Decides</h3>
+      <div class="work-meta"><strong>Haoran Xu</strong>, Lei Zhang, Iadh Ounis, Xianbin Wang</div>
+      <div class="work-meta">arXiv preprint, 2026</div>
+      <p class="work-summary">When we altered agents’ explanations but kept their verdicts fixed, a simple check for word overlap detected the changes more reliably than our trained encoder.</p>
+      <div class="work-links">
+        <a href="https://arxiv.org/abs/2606.07316v2">arXiv:2606.07316v2</a> ·
+        <a href="https://arxiv.org/pdf/2606.07316v2">PDF</a> ·
+        <a href="https://github.com/HrxuAlbert/FBA_ENCODER">Encoder code</a>
+      </div>
+    </li>
+    <li>
+      <h3 class="work-title">A Multi-Round Voting Consensus Framework via Evolutionary Game Theory and Score Completion</h3>
+      <div class="work-meta"><strong>Haoran Xu</strong>, Zhongxu Dong, Yixuan Fan, Huanyu Wu, Qiming Li, Yao Sun, Lei Zhang</div>
+      <div class="work-meta">IEEE International Conference on Communications Workshops (ICC Workshops), SecCPS 2026, Glasgow</div>
+      <p class="work-summary">We used a neural network to estimate missing scores when voters evaluated different subsets of proposals.</p>
+      <div class="work-links">
+        <a href="https://doi.org/10.1109/ICCWorkshops63917.2026.11586390">DOI</a> ·
+        <a href="https://eprints.gla.ac.uk/388443/2/388443.pdf">PDF (accepted)</a> ·
+        <a href="https://eprints.gla.ac.uk/388443/">Glasgow record</a>
+      </div>
+    </li>
+    <li>
+      <h3 class="work-title">Distributed ISAC Resource Allocation for V2V Detection and Tracking</h3>
+      <div class="work-meta">Qiming Li, Lei Zhang, Xinyi Lin, <strong>Haoran Xu</strong>, Lina Mohjazi, Muhammad Ali Imran</div>
+      <div class="work-meta">IEEE Transactions on Vehicular Technology, 75(10), 23248–23261, 2026</div>
+      <p class="work-summary">How should vehicles allocate power and share bandwidth to communicate, detect other vehicles, and track their motion?</p>
+      <div class="work-links">
+        <a href="https://doi.org/10.1109/TVT.2026.3698251">DOI</a> ·
+        <a href="https://eprints.gla.ac.uk/387620/4/387620.pdf">PDF (accepted)</a> ·
+        <a href="https://eprints.gla.ac.uk/387620/">Glasgow record</a>
+      </div>
+    </li>
+  </ul>
 </section>
 
 <section id="writing" class="home-section" aria-labelledby="notes-title">
@@ -81,22 +144,6 @@ layout: default
   {% endif %}
 </section>
 
-<section id="projects" class="home-section" aria-labelledby="projects-title">
-  <div class="section-heading"><h2 id="projects-title">Research projects</h2></div>
-  <ul class="project-list">
-    <li>
-      <h3 class="project-name">Fact2Act (in progress)</h3>
-      <div class="project-desc">Process-based evaluation of multi-agent LLM decisions: tracing evidence through role-specific agent reports, decisions and task outcomes, to separate success supported by the available information from success achieved without sufficient evidence.</div>
-      <div class="project-link"><span class="coming-soon">preprint in preparation</span></div>
-    </li>
-    <li>
-      <h3 class="project-name">CRSE / FBA Encoder</h3>
-      <div class="project-desc">Semantic encoder fine-tuned with supervised contrastive learning and adversarial hard negatives, used to check whether agents agree on supporting meaning rather than only on verdicts.</div>
-      <div class="project-link"><a href="https://github.com/HrxuAlbert/FBA_ENCODER" target="_blank" rel="noopener noreferrer">github.com/HrxuAlbert/FBA_ENCODER</a></div>
-    </li>
-  </ul>
-</section>
-
 <section id="things-ive-built" class="home-section" aria-labelledby="built-title">
   <div class="section-heading">
     <h2 id="built-title">Things I’ve built</h2>
@@ -105,70 +152,67 @@ layout: default
   <ul class="project-list built-list">
     <li>
       <h3 class="project-name"><a href="https://github.com/HrxuAlbert/L3-Research-System">L3 Research System</a></h3>
-      <p class="project-desc">A field guide to working with an AI research partner. Plan experiments, arrange independent reviews and keep a local notebook across projects.</p>
+      <p class="project-desc">A field guide to working with an AI research partner, from planning experiments to organizing independent reviews and keeping a research notebook.</p>
+    </li>
+    <li>
+      <h3 class="project-name"><a href="https://github.com/HrxuAlbert/LLM-API-demos">LLM API Demos</a></h3>
+      <p class="project-desc">Runnable examples of paper metadata extraction, tool calling, and multi-agent coordination using language model APIs.</p>
+    </li>
+    <li>
+      <h3 class="project-name"><a href="https://github.com/HrxuAlbert/Work-Planner">Work Planner</a></h3>
+      <p class="project-desc">A desktop app for breaking research projects into daily tasks, tracking deadlines, and keeping a local record of what you get done.</p>
     </li>
     <li>
       <h3 class="project-name"><a href="https://github.com/HrxuAlbert/suishi">Suishi <span lang="zh-Hans">岁时</span></a></h3>
       <p class="project-desc">A local toolkit for exploring BaZi (Four Pillars). Build a chart from a birth time and trace a reading back to classical Chinese texts.</p>
     </li>
-    <li>
-      <h3 class="project-name"><a href="https://github.com/HrxuAlbert/Work-Planner">Work Planner</a></h3>
-      <p class="project-desc">A desktop app for breaking research projects into daily tasks, tracking deadlines and keeping a local record of what you get done.</p>
-    </li>
-    <li>
-      <h3 class="project-name"><a href="https://github.com/HrxuAlbert/LLM-API-demos">LLM API Demos</a></h3>
-      <p class="project-desc">Runnable examples of how to extract metadata from papers, call tools and coordinate multiple agents using language model APIs.</p>
-    </li>
   </ul>
-  <p class="project-contact"><a href="mailto:hr.xu.albert@gmail.com?subject=Project%20licensing">Email me</a> about commercial use of L3 Research System or Suishi.</p>
+  <p class="project-contact"><a href="mailto:{{ site.personal_email | escape }}?subject=Project%20licensing">Email me</a> about commercial use of L3 Research System or Suishi.</p>
 </section>
 
 <section id="about" class="home-section background-section" aria-labelledby="about-title">
-  <div class="section-heading"><div><h2 id="about-title">Background</h2></div></div>
+  <div class="section-heading"><h2 id="about-title">Background</h2></div>
   <div class="background-grid">
-    <div class="biography"><h3>About me</h3><p>
-            I am a PhD student in the James Watt School of Engineering at the University of Glasgow,
-            supervised by Prof. Lei Zhang and Prof. Iadh Ounis.
-          </p>
-          <p>
-            I study how LLMs and multi-agent LLM systems use evidence to reach decisions. Much of my work
-            looks at over-commitment: LLM judges and agents giving definitive answers when the evidence is
-            partial or conflicting, and agent pipelines that succeed at a task without the evidence to
-            support the action they took.
-          </p>
-          <p>
-            I build evaluations that make these failures visible, tracing evidence through agent reports,
-            decisions and outcomes so that people can tell a well-supported decision from a lucky one,
-            and know when human review is needed.
-          </p>
-          <p>
-            Beyond diagnosing these failures, I am moving towards fixing them: using reinforcement learning
-            and post-training to teach models to keep their decisions within what the evidence supports,
-            with the evaluations above serving as targets and checks for that training.
-          </p></div>
+    <div class="biography">
+      <h3>About me</h3>
+      <p>I’m a PhD student in the James Watt School of Engineering at the University of Glasgow, supervised by Lei Zhang and Iadh Ounis.</p>
+      <p>My earlier work on distributed consensus focused on how groups reach agreement with incomplete information. I now study the reliability of AI agents, both individually and in teams.</p>
+      <section id="contact" aria-labelledby="contact-title">
+        <h3 id="contact-title">Contact</h3>
+        <dl class="contact-details">
+          <dt>Academic correspondence</dt>
+          <dd><a href="mailto:{{ site.academic_email | escape }}">{{ site.academic_email | escape }}</a></dd>
+          <dt>Personal and long-term contact</dt>
+          <dd><a href="mailto:{{ site.personal_email | escape }}">{{ site.personal_email | escape }}</a></dd>
+        </dl>
+      </section>
+    </div>
     <div class="academic-background">
-      <section aria-labelledby="education-title"><h3 id="education-title">Education</h3><p>
-            <strong>University of Glasgow</strong><br />
-            PhD, James Watt School of Engineering, Oct 2024–present
-          </p>
-          <p>
-            <strong>University of Glasgow</strong><br />
-            BEng in Electronics and Electrical Engineering, Sep 2020–Jul 2024
-          </p>
-          <p>
-            <strong>University of Electronic Science and Technology of China (UESTC)</strong><br />
-            BEng in Communication Engineering, Sep 2020–Jul 2024<br />
-            <span class="coming-soon">Dual-degree programme with the University of Glasgow</span>
-          </p></section>
-      <section aria-labelledby="talks-title"><h3 id="talks-title">Talks</h3><p>
-            Invited talk on the multi-round voting consensus framework, Autonomous Systems &amp; Connectivity
-            Research Programme, University of Glasgow, Mar 2025
-          </p></section>
-      <section aria-labelledby="teaching-title"><h3 id="teaching-title">Teaching</h3><p>
-            Graduate Teaching Assistant (course development), University of Glasgow, Apr 2025–Jul 2025.
-            Revised undergraduate and postgraduate lecture slides with lecturers and designed assignments.
-          </p></section>
+      <section aria-labelledby="education-title">
+        <h3 id="education-title">Education</h3>
+        <p>
+          <strong>University of Glasgow</strong><br>
+          PhD, James Watt School of Engineering, Oct 2024–present
+        </p>
+        <p>
+          <strong>University of Glasgow</strong><br>
+          BEng in Electronics and Electrical Engineering, Sep 2020–Jul 2024
+        </p>
+        <p>
+          <strong>University of Electronic Science and Technology of China (UESTC)</strong><br>
+          BEng in Communication Engineering, Sep 2020–Jul 2024<br>
+          Dual-degree program with the University of Glasgow
+        </p>
+      </section>
+      <section aria-labelledby="talks-title">
+        <h3 id="talks-title">Talks</h3>
+        <p>Invited talk on multi-round voting and consensus, Autonomous Systems &amp; Connectivity Research Programme, University of Glasgow, Mar 2025</p>
+      </section>
+      <section aria-labelledby="teaching-title">
+        <h3 id="teaching-title">Teaching</h3>
+        <p>Graduate Teaching Assistant (course development), University of Glasgow, Apr–Jul 2025. I worked with instructors to revise undergraduate and graduate lecture slides and design assignments.</p>
+      </section>
     </div>
   </div>
-  <p class="content-date">Academic information last updated: October 2026.</p>
+  <p class="content-date">Academic information last updated <time datetime="{{ page.academic_updated | date: '%F' }}">{{ page.academic_updated | date: '%B %-d, %Y' }}</time>.</p>
 </section>

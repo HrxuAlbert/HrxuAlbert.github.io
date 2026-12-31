@@ -4,5 +4,10 @@
     <a href="{{ '/copyright/' | relative_url }}"{% if page.url == '/copyright/' %} aria-current="page"{% endif %}>Copyright &amp; Reuse</a>
     <p>University of Glasgow</p>
   </div>
-  <div class="footer-links"><a href="mailto:hr.xu.albert@gmail.com">Email</a><a href="https://github.com/HrxuAlbert">GitHub</a><a href="{{ '/writing/' | relative_url }}">Writing</a></div>
+  <div class="footer-links">
+    <a href="mailto:{{ site.academic_email | escape }}">Academic email</a>
+    <a href="mailto:{{ site.personal_email | escape }}">Personal email</a>
+    <a href="https://github.com/HrxuAlbert">GitHub</a>
+    <a href="{{ '/writing/' | relative_url }}">Writing</a>
+  </div>
 </footer>

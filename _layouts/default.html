@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title %}{{ page.title | escape }} — {% endif %}{{ site.title | escape }}</title>
+  {% capture document_title %}{% if page.title %}{{ page.title }} — {% endif %}{{ site.title }}{% if page.tagline %} — {{ page.tagline }}{% endif %}{% endcapture %}
+  <title>{{ document_title | escape }}</title>
   {% assign summary = page.description | default: site.description %}
-  {% if page.layout == 'archive' %}{% assign summary = site.writing_intro %}{% endif %}
+  {% if page.layout == 'archive' or page.redirect_to == '/writing/' %}{% assign summary = site.writing_intro %}{% endif %}
   {% if page.layout == 'note' and page.description == nil %}
     {% assign summary = page.excerpt | strip_html | strip | normalize_whitespace | truncate: 180 | default: page.title %}
   {% endif %}
@@ -16,7 +17,16 @@
   {% if page.form == 'Research Note' or page.type == 'Research Note' or page.url == '/notes/' %}
   <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }} · Research Notes" href="{{ '/notes/feed.xml' | relative_url }}">
   {% endif %}
-  {% if page.layout == 'note' %}{% include note-meta.html %}{% endif %}
+  {% if page.url == '/' %}
+  <meta name="author" content="{{ site.title | escape }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ document_title | escape }}">
+  <meta property="og:description" content="{{ summary | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url | escape }}">
+  <meta property="og:image" content="{{ '/assets/profile.jpg' | absolute_url | escape }}">
+  <meta property="og:image:alt" content="{{ site.title | escape }}">
+  <meta name="twitter:card" content="summary">
+  {% elsif page.layout == 'note' %}{% include note-meta.html %}{% endif %}
   <meta name="theme-color" content="#fdfcf9">
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
   {% if page.layout == 'note' %}<link rel="stylesheet" href="{{ '/assets/notes.css' | relative_url }}">{% endif %}

@@ -22,6 +22,7 @@ class Document(HTMLParser):
     def __init__(self, text):
         super().__init__(convert_charrefs=True)
         self.ids, self.links, self.images = set(), [], []
+        self.sections = []
         self.meta = {}
         self.feed(text)
 
@@ -30,6 +31,8 @@ class Document(HTMLParser):
         if 'id' in attrs:
             assert attrs['id'] not in self.ids, f'Duplicate ID: {attrs["id"]}'
             self.ids.add(attrs['id'])
+            if tag == 'section':
+                self.sections.append(attrs['id'])
         if tag == 'a' and 'href' in attrs:
             self.links.append(attrs['href'])
         if tag == 'meta' and 'property' in attrs:
@@ -56,6 +59,7 @@ def check_routes(destination):
     for file in destination.rglob('*.html'):
         doc = Document(file.read_text())
         assert '/copyright/' in doc.links, f'{file}: missing footer link to Copyright & Reuse'
+        assert '/#projects' in doc.links, f'{file}: missing navigation link to research projects'
         if 'og:image' in doc.meta:
             doc.images.append(doc.meta['og:image'])
         for reference in doc.links + doc.images:
@@ -141,7 +145,12 @@ def check_writing(destination, posts):
     check_feed(destination, '/notes/feed.xml', '/writing/research-notes/', research)
     check_feed(destination, '/writing/feed.xml', '/writing/', archive)
     homepage = read('/')
-    assert {'research', 'publications', 'projects', 'about', 'research-notes', 'writing'} <= Document(homepage).ids
+    home = Document(homepage)
+    sections = ['research', 'projects', 'publications', 'writing', 'things-ive-built', 'about']
+    assert [name for name in home.sections if name in sections] == sections
+    assert {'research-notes', 'fact2act', 'things-ive-built'} <= home.ids
+    assert '#things-ive-built' in home.links
+    assert home.meta['og:url'] == SITE + '/' and home.meta['og:description']
     assert homepage.count('class="latest-note"') == int(bool(archive))
     if archive:
         assert homepage.index('class="latest-note"') < homepage.index('id="research"')
